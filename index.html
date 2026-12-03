@@ -87,7 +87,7 @@ header {
   padding: 1.2% 1.5%;
   border: 2px solid #fff;
   border-radius: 999px;
-  font-size: clamp(9px, 1.55vw, 22px);
+  font-size: clamp(8px, 1.4vw, 22px);
   font-weight: 1000;
   line-height: 1;
   text-align: center;
@@ -113,6 +113,7 @@ header {
   background: #17c766;
   color: #fff;
 }
+.compact-label { display: none; }
 
 .hero {
   max-width: 1400px;
@@ -188,6 +189,62 @@ h1 em { font-style: normal; color: #8da500; }
   color: var(--lime);
   font-size: 22px;
   margin-right: 12px;
+}
+.footer-trust {
+  flex-basis: 100%;
+  width: 100%;
+  padding: 0 0 24px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #34353a;
+}
+
+.search-tools {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 26px;
+  padding: 16px;
+  background: #ecece5;
+  border: 1px solid var(--line);
+}
+.search-label {
+  display: block;
+  flex: 1;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #758300;
+}
+.search-input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.search-input:focus { border-color: #8da500; box-shadow: 0 0 0 3px #d8ff3866; }
+.search-status {
+  flex: 0 0 auto;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.no-results {
+  padding: 28px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-weight: 700;
 }
 
 section { max-width: 1400px; margin: auto; padding: 68px 6%; }
@@ -330,6 +387,19 @@ footer {
   .productbottom { display: block; }
   .price { display: block; font-size: 12px; margin: 0 4px 8px; }
   .order { width: 100%; padding: 9px 5px; font-size: 9px; }
+  .hero-overlay-action {
+    min-height: 9%;
+    padding: 1% .4%;
+    border-width: 1px;
+    font-size: 7px;
+  }
+  .hero-overlay-action.shop { left: 1.2%; width: 28%; }
+  .hero-overlay-action.whatsapp { left: 30.2%; width: 28.8%; }
+  .wide-label { display: none; }
+  .compact-label { display: inline; }
+  .search-tools { display: block; padding: 12px; margin-bottom: 18px; }
+  .search-input { padding: 12px; font-size: 13px; }
+  .search-status { margin: 10px 0 0; }
   .heroart, .heroart img { height: 270px; min-height: 270px; }
 }
 </style>
@@ -351,14 +421,8 @@ footer {
 <main>
   <div class="hero-banner">
     <img src="taps-hero-banner.png" alt="TAPS Shoes — step up, stand out, stylish, comfortable and affordable shoes with fast delivery in Bulawayo">
-    <a class="hero-overlay-action shop" href="#shop" aria-label="Shop the TAPS Shoes collection">SHOP THE COLLECTION&nbsp; ↗</a>
-    <a class="hero-overlay-action whatsapp" href="#" onclick="order('General shoe enquiry'); return false" aria-label="Order shoes on WhatsApp">ORDER ON WHATSAPP&nbsp; ↗</a>
-  </div>
-
-  <div class="trust">
-    <div><strong>↗</strong><span><b>CITY-WIDE DELIVERY</b><small>Bulawayo, we come to you.</small></span></div>
-    <div><strong>✳</strong><span><b>STYLE THAT MOVES</b><small>Find a pair for your everyday.</small></span></div>
-    <div><strong>☏</strong><span><b>ORDER DIRECT</b><small>Message Taps to check sizes and prices.</small></span></div>
+    <a class="hero-overlay-action shop" href="#shop" aria-label="Shop the TAPS Shoes collection"><span class="wide-label">SHOP THE COLLECTION&nbsp; ↗</span><span class="compact-label">SHOP NOW&nbsp; ↗</span></a>
+    <a class="hero-overlay-action whatsapp" href="#" onclick="order('General shoe enquiry'); return false" aria-label="Order shoes on WhatsApp"><span class="wide-label">ORDER ON WHATSAPP&nbsp; ↗</span><span class="compact-label">WHATSAPP&nbsp; ↗</span></a>
   </div>
 
   <section id="shop">
@@ -368,6 +432,13 @@ footer {
         <h2>Find your next pair.</h2>
       </div>
       <p>Explore the styles below. Message Taps to confirm real stock, available sizes and prices before ordering.</p>
+    </div>
+
+    <div class="search-tools">
+      <label class="search-label" for="shoe-search">SEARCH THE COLLECTION
+        <input class="search-input" id="shoe-search" type="search" placeholder="Try black, white, trainer, boot..." autocomplete="off">
+      </label>
+      <span class="search-status" id="search-status" aria-live="polite">16 styles shown</span>
     </div>
 
     <div class="products">
@@ -483,6 +554,7 @@ footer {
         <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black Formal Lace-Up')">ENQUIRE ↗</button></div>
       </article>
     </div>
+    <div class="no-results" id="no-results" hidden>No shoes match that search yet. Try another colour or style.</div>
   </section>
 
   <div class="callout">
@@ -527,6 +599,11 @@ footer {
 </main>
 
 <footer>
+  <div class="trust footer-trust">
+    <div><strong>↗</strong><span><b>CITY-WIDE DELIVERY</b><small>Bulawayo, we come to you.</small></span></div>
+    <div><strong>✳</strong><span><b>STYLE THAT MOVES</b><small>Find a pair for your everyday.</small></span></div>
+    <div><strong>☏</strong><span><b>ORDER DIRECT</b><small>Message Taps to check sizes and prices.</small></span></div>
+  </div>
   <div>
     <div class="logo">TAPS<span class="lime">.</span></div>
     <div class="footnote">Pumula South, Bulawayo, Zimbabwe<br>Delivering city-wide across Bulawayo</div>
@@ -553,6 +630,28 @@ function order(product) {
 
   window.open(url, "_blank");
 }
+
+const shoeSearch = document.querySelector('#shoe-search');
+const searchStatus = document.querySelector('#search-status');
+const noResults = document.querySelector('#no-results');
+const productCards = [...document.querySelectorAll('.product')];
+
+shoeSearch.addEventListener('input', (event) => {
+  const query = event.target.value.trim().toLowerCase();
+  let matches = 0;
+
+  productCards.forEach((card) => {
+    const searchableText = card.textContent.toLowerCase();
+    const visible = !query || searchableText.includes(query);
+    card.hidden = !visible;
+    if (visible) matches += 1;
+  });
+
+  searchStatus.textContent = query
+    ? `${matches} ${matches === 1 ? 'style' : 'styles'} found`
+    : `${productCards.length} styles shown`;
+  noResults.hidden = matches !== 0;
+});
 </script>
 </body>
 </html>
