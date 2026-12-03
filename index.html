@@ -107,7 +107,7 @@ h1 em { font-style: normal; color: #8da500; }
 .heroart img {
   width: 100%;
   height: 460px;
-  object-fit: cover;
+  object-fit: contain;
   mix-blend-mode: multiply;
 }
 .sticker {
@@ -177,7 +177,7 @@ h2 {
   width: 100%;
   aspect-ratio: 1 / 0.9;
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
   background: #eee;
 }
 .product h3 { font-size: 16px; margin: 16px 6px 8px; }
@@ -274,13 +274,14 @@ footer {
   header { padding: 18px 5%; }
   .logo { font-size: 26px; }
   .cta { padding: 11px; font-size: 10px; }
-  .products { grid-template-columns: 1fr; gap: 12px; }
-  .product { padding: 6px; }
-  .product img { height: 145px; }
-  .product h3 { font-size: 13px; margin-top: 12px; }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .product { padding: 5px; }
+  .product img { height: 132px; }
+  .product h3 { font-size: 12px; line-height: 1.15; margin: 10px 4px 7px; }
+  .meta { font-size: 10px; margin: 0 4px 10px; }
   .productbottom { display: block; }
-  .price { display: block; margin-bottom: 10px; }
-  .order { width: 100%; }
+  .price { display: block; font-size: 12px; margin: 0 4px 8px; }
+  .order { width: 100%; padding: 9px 5px; font-size: 9px; }
   .heroart, .heroart img { height: 270px; min-height: 270px; }
 }
 </style>
