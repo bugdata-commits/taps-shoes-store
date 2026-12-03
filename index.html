@@ -66,6 +66,25 @@ header {
 }
 .btn.limebtn { background: var(--lime); color: var(--ink); }
 
+.hero-banner {
+  width: 100%;
+  background: var(--ink);
+  line-height: 0;
+}
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 5%;
+  background: var(--ink);
+}
+
 .hero {
   max-width: 1400px;
   margin: auto;
@@ -301,22 +320,12 @@ footer {
 </header>
 
 <main>
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Fresh pairs. Everyday confidence.</div>
-      <h1>Step up.<br><em>Stand out.</em></h1>
-      <p>Your next favourite pair is waiting. Shop fresh styles with Taps in Pumula South — with delivery available across Bulawayo.</p>
-      <div class="actions">
-        <a class="btn limebtn" href="#shop">SHOP THE DROP ↘</a>
-        <a class="btn" href="#delivery">HOW DELIVERY WORKS</a>
-      </div>
-      <p style="font-size:11px">Good looks. Great moves. Your city, your style.</p>
-    </div>
-
-    <div class="heroart">
-      <img src="IMG-20261126-WA0004.jpg" alt="Black everyday sneaker">
-      <div class="sticker">YOUR NEXT PAIR<br>STARTS HERE ↗</div>
-    </div>
+  <div class="hero-banner">
+    <img src="taps-hero-banner.png" alt="TAPS Shoes — step up, stand out, stylish, comfortable and affordable shoes with fast delivery in Bulawayo">
+  </div>
+  <div class="hero-actions" aria-label="Hero actions">
+    <a class="btn limebtn" href="#shop">SHOP THE COLLECTION ↘</a>
+    <a class="btn" href="#" onclick="order('General shoe enquiry'); return false">ORDER ON WHATSAPP ↗</a>
   </div>
 
   <div class="trust">
