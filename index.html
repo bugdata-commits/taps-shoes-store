@@ -173,12 +173,22 @@ h1 em { font-style: normal; color: #8da500; }
 .trust {
   background: var(--ink);
   color: white;
-  padding: 25px 6%;
+  padding: 22px 6%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 0;
 }
-.trust b { font-size: 12px; }
+.trust > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 58px;
+  padding: 0 26px;
+  border-right: 1px solid #ffffff2b;
+}
+.trust > div:first-child { padding-left: 0; }
+.trust > div:last-child { padding-right: 0; border-right: 0; }
+.trust b { display: block; font-size: 12px; letter-spacing: .02em; }
 .trust small {
   display: block;
   color: #bfc0c4;
@@ -186,16 +196,19 @@ h1 em { font-style: normal; color: #8da500; }
   font-size: 11px;
 }
 .trust strong {
-  color: var(--lime);
-  font-size: 22px;
-  margin-right: 12px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1;
 }
 .footer-trust {
-  flex-basis: 100%;
-  width: 100%;
-  padding: 0 0 24px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid #34353a;
+  display: none;
 }
 
 .search-tools {
@@ -367,7 +380,16 @@ footer {
   .nav { display: none; }
   .hero { grid-template-columns: 1fr; padding: 35px 5%; }
   .heroart, .heroart img { min-height: 320px; height: 320px; }
-  .trust { grid-template-columns: 1fr; padding: 22px 5%; }
+  .trust { grid-template-columns: 1fr; padding: 12px 5%; }
+  .trust > div,
+  .trust > div:first-child,
+  .trust > div:last-child {
+    min-height: 0;
+    padding: 15px 0;
+    border-right: 0;
+    border-bottom: 1px solid #ffffff2b;
+  }
+  .trust > div:last-child { border-bottom: 0; }
   section { padding: 50px 5%; }
   .heading { display: block; }
   .products { grid-template-columns: 1fr 1fr; }
@@ -423,6 +445,12 @@ footer {
     <img src="taps-hero-banner.png" alt="TAPS Shoes — step up, stand out, stylish, comfortable and affordable shoes with fast delivery in Bulawayo">
     <a class="hero-overlay-action shop" href="#shop" aria-label="Shop the TAPS Shoes collection"><span class="wide-label">SHOP THE COLLECTION&nbsp; ↗</span><span class="compact-label">SHOP NOW&nbsp; ↗</span></a>
     <a class="hero-overlay-action whatsapp" href="#" onclick="order('General shoe enquiry'); return false" aria-label="Order shoes on WhatsApp"><span class="wide-label">ORDER ON WHATSAPP&nbsp; ↗</span><span class="compact-label">WHATSAPP&nbsp; ↗</span></a>
+  </div>
+
+  <div class="trust" aria-label="Why shop with Taps">
+    <div><strong>↗</strong><span><b>CITY-WIDE DELIVERY</b><small>Bulawayo, we come to you.</small></span></div>
+    <div><strong>✳</strong><span><b>STYLE THAT MOVES</b><small>Find a pair for your everyday.</small></span></div>
+    <div><strong>☏</strong><span><b>ORDER DIRECT</b><small>Message Taps to check sizes and prices.</small></span></div>
   </div>
 
   <section id="shop">
@@ -599,11 +627,6 @@ footer {
 </main>
 
 <footer>
-  <div class="trust footer-trust">
-    <div><strong>↗</strong><span><b>CITY-WIDE DELIVERY</b><small>Bulawayo, we come to you.</small></span></div>
-    <div><strong>✳</strong><span><b>STYLE THAT MOVES</b><small>Find a pair for your everyday.</small></span></div>
-    <div><strong>☏</strong><span><b>ORDER DIRECT</b><small>Message Taps to check sizes and prices.</small></span></div>
-  </div>
   <div>
     <div class="logo">TAPS<span class="lime">.</span></div>
     <div class="footnote">Pumula South, Bulawayo, Zimbabwe<br>Delivering city-wide across Bulawayo</div>
