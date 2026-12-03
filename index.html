@@ -164,7 +164,7 @@ h2 {
 }
 .products {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 .product {
@@ -175,7 +175,8 @@ h2 {
 .product img {
   display: block;
   width: 100%;
-  height: 260px;
+  aspect-ratio: 1 / 0.9;
+  height: auto;
   object-fit: cover;
   background: #eee;
 }
@@ -273,7 +274,7 @@ footer {
   header { padding: 18px 5%; }
   .logo { font-size: 26px; }
   .cta { padding: 11px; font-size: 10px; }
-  .products { gap: 9px; }
+  .products { grid-template-columns: 1fr; gap: 12px; }
   .product { padding: 6px; }
   .product img { height: 145px; }
   .product h3 { font-size: 13px; margin-top: 12px; }
@@ -312,7 +313,7 @@ footer {
     </div>
 
     <div class="heroart">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="Red sneaker">
+      <img src="IMG-20261126-WA0004.jpg" alt="Black everyday sneaker">
       <div class="sticker">YOUR NEXT PAIR<br>STARTS HERE ↗</div>
     </div>
   </div>
@@ -334,33 +335,115 @@ footer {
 
     <div class="products">
       <article class="product">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Red street sneaker">
-        <h3>Everyday Street Sneaker</h3>
+        <img src="IMG-20261126-WA0004.jpg" alt="Black everyday sneaker" loading="lazy">
+        <h3>Black Everyday Runner</h3>
         <div class="meta">Ask about available sizes</div>
-        <div class="productbottom">
-          <span class="price">Price on request</span>
-          <button class="order" onclick="order('Everyday Street Sneaker')">ENQUIRE ↗</button>
-        </div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black Everyday Runner')">ENQUIRE ↗</button></div>
       </article>
 
       <article class="product">
-        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="Classic casual sneaker">
-        <h3>Classic Casual Kicks</h3>
+        <img src="IMG-20261126-WA0006.jpg" alt="White KJ004 sneaker" loading="lazy">
+        <h3>White KJ004 Trainer</h3>
         <div class="meta">Ask about available sizes</div>
-        <div class="productbottom">
-          <span class="price">Price on request</span>
-          <button class="order" onclick="order('Classic Casual Kicks')">ENQUIRE ↗</button>
-        </div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('White KJ004 Trainer')">ENQUIRE ↗</button></div>
       </article>
 
       <article class="product">
-        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=80" alt="Sport shoes">
-        <h3>Sport & Active Style</h3>
+        <img src="IMG-20261126-WA0008.jpg" alt="Black max cushion trainer" loading="lazy">
+        <h3>Black Max Cushion Trainer</h3>
         <div class="meta">Ask about available sizes</div>
-        <div class="productbottom">
-          <span class="price">Price on request</span>
-          <button class="order" onclick="order('Sport & Active Style')">ENQUIRE ↗</button>
-        </div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black Max Cushion Trainer')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0009.jpg" alt="Tan everyday sneaker" loading="lazy">
+        <h3>Tan Everyday Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Tan Everyday Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0010.jpg" alt="Wheat high-top boot" loading="lazy">
+        <h3>Wheat High-Top Boot</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Wheat High-Top Boot')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0012.jpg" alt="White blue-tag classic sneaker" loading="lazy">
+        <h3>White Blue-Tag Classic</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('White Blue-Tag Classic')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0015.jpg" alt="Pastel everyday sneaker" loading="lazy">
+        <h3>Pastel Everyday Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Pastel Everyday Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0017.jpg" alt="Pink air runner" loading="lazy">
+        <h3>Pink Air Runner</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Pink Air Runner')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0018.jpg" alt="Black everyday sneaker with red detail" loading="lazy">
+        <h3>Black Red-Detail Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black Red-Detail Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0020.jpg" alt="Red speed runner" loading="lazy">
+        <h3>Red Speed Runner</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Red Speed Runner')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0021.jpg" alt="Black and white court sneaker" loading="lazy">
+        <h3>Black &amp; White Court Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black and White Court Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0022.jpg" alt="White everyday sneaker" loading="lazy">
+        <h3>White Everyday Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('White Everyday Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0023.jpg" alt="Black and red sport sneaker" loading="lazy">
+        <h3>Black &amp; Red Sport Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black and Red Sport Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0024.jpg" alt="Purple sport sneaker" loading="lazy">
+        <h3>Purple Sport Sneaker</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Purple Sport Sneaker')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG-20261126-WA0025.jpg" alt="Checkerboard slip-on" loading="lazy">
+        <h3>Checkerboard Slip-On</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Checkerboard Slip-On')">ENQUIRE ↗</button></div>
+      </article>
+
+      <article class="product">
+        <img src="IMG_20261127_205255.jpg" alt="Black formal lace-up shoe" loading="lazy">
+        <h3>Black Formal Lace-Up</h3>
+        <div class="meta">Ask about available sizes</div>
+        <div class="productbottom"><span class="price">Price on request</span><button class="order" onclick="order('Black Formal Lace-Up')">ENQUIRE ↗</button></div>
       </article>
     </div>
   </section>
